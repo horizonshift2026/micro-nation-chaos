@@ -1,0 +1,29 @@
+{
+  "name": "micro-nation-chaos",
+  "version": "1.0.0",
+  "description": "A mobile-first geopolitical comedy RPG with 141 hand-written events and zero external dependencies.",
+  "type": "module",
+  "scripts": {
+    "build:events": "node scripts/buildEvents.js",
+    "build:web": "node scripts/buildWeb.js",
+    "build:assets": "node scripts/generateAndroidAssets.js",
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/events.test.js tests/gameState.test.js",
+    "android:sync": "npm run build:web && npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:debug": "powershell -ExecutionPolicy Bypass -File scripts/buildAndroid.ps1 -Mode debug",
+    "android:release": "powershell -ExecutionPolicy Bypass -File scripts/buildAndroid.ps1 -Mode release"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@capacitor/status-bar": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "sharp": "^0.35.6"
+  }
+}

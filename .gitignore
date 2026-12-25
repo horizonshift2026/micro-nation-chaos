@@ -1,0 +1,24 @@
+# Node & Web Build
+node_modules/
+dist/
+npm-debug.log*
+
+# Android Build Outputs & Local Config
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/app/src/main/assets/public/
+
+# Release Signing Secrets (NEVER commit!)
+android/keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pepk
+
+# OS / Editor
+.DS_Store
+Thumbs.db

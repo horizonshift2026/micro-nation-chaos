@@ -1,0 +1,27 @@
+{
+  "appId": "com.micronationchaos.game",
+  "appName": "Micro-Nation Chaos",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#1E1B18",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1800,
+      "launchAutoHide": false,
+      "backgroundColor": "#1E1B18",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#1E1B18"
+    }
+  }
+}

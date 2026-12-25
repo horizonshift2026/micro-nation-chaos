@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1E1B18" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Micro-Nation Chaos — Geopolitical Comedy RPG</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="viewport-backdrop">
+    <main class="app-shell" id="app-shell" aria-live="polite">
+      <!-- =================================================================
+           SCREEN 1: TITLE SCREEN
+           ================================================================= -->
+      <section class="screen screen-title is-active" id="screen-title">
+        <div class="title-masthead">
+          <div class="issue-banner">OFFICIAL STATE EDITION • VOL. 1 • 141 CRISES</div>
+          <h1 class="game-logo">
+            <span class="logo-top">MICRO-NATION</span>
+            <span class="logo-bottom">CHAOS</span>
+          </h1>
+          <p class="game-tagline">Run a wildly dysfunctional country for 40 turns without getting bought out, erased from maps, or stomped by a kaiju.</p>
+        </div>
+
+        <div class="title-flag-showcase" id="title-flag-showcase"></div>
+
+        <div class="discovery-card" id="title-discovery-card">
+          <div class="discovery-header">
+            <span class="discovery-label" id="title-discovery-badge">Events Discovered: 0 / 141</span>
+            <span class="discovery-pct" id="title-discovery-pct">0%</span>
+          </div>
+          <div class="discovery-bar-track">
+            <div class="discovery-bar-fill" id="title-discovery-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="title-stats-row">
+          <div class="mini-stat-box">
+            <span class="mini-stat-num" id="stat-runs">0</span>
+            <span class="mini-stat-lbl">Runs</span>
+          </div>
+          <div class="mini-stat-box">
+            <span class="mini-stat-num" id="stat-survived">0</span>
+            <span class="mini-stat-lbl">Survived</span>
+          </div>
+          <div class="mini-stat-box">
+            <span class="mini-stat-num" id="stat-best-turn">0</span>
+            <span class="mini-stat-lbl">Best Turn</span>
+          </div>
+          <div class="mini-stat-box">
+            <span class="mini-stat-num" id="stat-trophies">0/8</span>
+            <span class="mini-stat-lbl">Trophies</span>
+          </div>
+        </div>
+
+        <div class="title-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-start-setup">🏛️ Found Your Micro-Nation</button>
+          <div class="title-sub-actions">
+            <button type="button" class="btn btn-secondary" id="btn-open-compendium">📖 Compendium</button>
+            <button type="button" class="btn btn-ghost" id="btn-title-mute" aria-label="Toggle Sound">🔊 Sound On</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 2: NATION & SVG FLAG BUILDER
+           ================================================================= -->
+      <section class="screen screen-setup" id="screen-setup">
+        <header class="setup-header">
+          <button type="button" class="icon-btn" id="btn-setup-back" aria-label="Back to title">←</button>
+          <div>
+            <h2 class="screen-title-sm">1. Design Your Nation</h2>
+            <p class="screen-sub-sm">Name, motto & questionable heraldry</p>
+          </div>
+          <span class="step-pill">1 / 2</span>
+        </header>
+
+        <div class="setup-scroll">
+          <div class="flag-preview-card">
+            <div class="flag-preview-wrap" id="setup-flag-preview"></div>
+            <div class="flag-preview-caption">
+              <strong id="preview-nation-name">The Democratic Republic of Snackistan</strong>
+              <span id="preview-nation-motto">"In Vibes We Trust"</span>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <div class="form-label-row">
+              <label for="input-nation-name">Country Name</label>
+              <button type="button" class="btn-chip" id="btn-random-name">🎲 Randomize Absurd Name</button>
+            </div>
+            <input type="text" id="input-nation-name" class="comic-input" maxlength="46" autocomplete="off" />
+          </div>
+
+          <div class="form-block">
+            <label for="select-motto">National Motto</label>
+            <select id="select-motto" class="comic-select"></select>
+          </div>
+
+          <div class="form-block">
+            <label>Flag Layout</label>
+            <div class="pill-grid-4" id="flag-layout-options"></div>
+          </div>
+
+          <div class="form-block">
+            <label>Primary Color</label>
+            <div class="swatch-row" id="flag-primary-swatches"></div>
+          </div>
+
+          <div class="form-block">
+            <label>Secondary Color</label>
+            <div class="swatch-row" id="flag-secondary-swatches"></div>
+          </div>
+
+          <div class="form-block">
+            <label>National Emblem</label>
+            <div class="emblem-grid" id="flag-emblem-options"></div>
+          </div>
+        </div>
+
+        <footer class="sticky-footer">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-to-cabinet">Next: Hire Cabinet Ministers →</button>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 3: CABINET MINISTERS (HIRE 2 OF 5)
+           ================================================================= -->
+      <section class="screen screen-cabinet" id="screen-cabinet">
+        <header class="setup-header">
+          <button type="button" class="icon-btn" id="btn-cabinet-back" aria-label="Back to flag setup">←</button>
+          <div>
+            <h2 class="screen-title-sm">2. Hire 2 Ministers</h2>
+            <p class="screen-sub-sm">Every perk comes with terrible consequences</p>
+          </div>
+          <span class="step-pill" id="cabinet-count-pill">0 / 2</span>
+        </header>
+
+        <div class="cabinet-scroll" id="minister-list"></div>
+
+        <footer class="sticky-footer">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-launch-run" disabled>🚀 Declare Independence!</button>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 4: MAIN GAMEPLAY LOOP
+           ================================================================= -->
+      <section class="screen screen-game" id="screen-game">
+        <header class="game-hud-top">
+          <div class="hud-flag-thumb" id="hud-flag-thumb"></div>
+          <div class="hud-nation-meta">
+            <div class="hud-nation-name" id="hud-nation-name">Snackistan</div>
+            <div class="hud-meta-badges">
+              <span class="hud-turn-pill" id="hud-turn-pill">Turn 1 / 40</span>
+              <span class="hud-discovery-pill" id="hud-discovery-pill">📖 0/141</span>
+            </div>
+          </div>
+          <div class="hud-controls">
+            <button type="button" class="icon-btn icon-btn-sm" id="btn-game-mute" aria-label="Toggle Sound">🔊</button>
+            <button type="button" class="icon-btn icon-btn-sm" id="btn-game-home" aria-label="Exit to Title">⌂</button>
+          </div>
+        </header>
+
+        <!-- Four Core Meters -->
+        <div class="meters-strip" id="meters-strip">
+          <div class="meter-item" data-meter="treasury">
+            <div class="meter-preview" id="preview-treasury"></div>
+            <div class="meter-bar-shell">
+              <div class="meter-bar-fill meter-treasury" id="bar-treasury" style="height: 50%"></div>
+              <span class="meter-icon" title="Treasury">💰</span>
+              <div class="duct-tape-patch" aria-hidden="true">GLITCH</div>
+            </div>
+            <div class="meter-val" id="val-treasury">50</div>
+            <div class="meter-name">Treasury</div>
+          </div>
+
+          <div class="meter-item" data-meter="citizens">
+            <div class="meter-preview" id="preview-citizens"></div>
+            <div class="meter-bar-shell">
+              <div class="meter-bar-fill meter-citizens" id="bar-citizens" style="height: 50%"></div>
+              <span class="meter-icon" title="Citizens">📣</span>
+              <div class="duct-tape-patch" aria-hidden="true">GLITCH</div>
+            </div>
+            <div class="meter-val" id="val-citizens">50</div>
+            <div class="meter-name">Citizens</div>
+          </div>
+
+          <div class="meter-item" data-meter="clout">
+            <div class="meter-preview" id="preview-clout"></div>
+            <div class="meter-bar-shell">
+              <div class="meter-bar-fill meter-clout" id="bar-clout" style="height: 50%"></div>
+              <span class="meter-icon" title="Clout">🌍</span>
+              <div class="duct-tape-patch" aria-hidden="true">GLITCH</div>
+            </div>
+            <div class="meter-val" id="val-clout">50</div>
+            <div class="meter-name">Clout</div>
+          </div>
+
+          <div class="meter-item" data-meter="chaos">
+            <div class="meter-preview" id="preview-chaos"></div>
+            <div class="meter-bar-shell">
+              <div class="meter-bar-fill meter-chaos" id="bar-chaos" style="height: 50%"></div>
+              <span class="meter-icon" title="Chaos">🔥</span>
+              <div class="duct-tape-patch" aria-hidden="true">GLITCH</div>
+            </div>
+            <div class="meter-val" id="val-chaos">50</div>
+            <div class="meter-name">Chaos</div>
+          </div>
+        </div>
+
+        <!-- Rival Mood Bar -->
+        <div class="rivals-strip" id="rivals-strip">
+          <div class="rival-chip" data-rival="petoria">
+            <span class="rival-label">💻 Petoria</span>
+            <div class="rival-bar"><div class="rival-fill" id="rival-bar-petoria" style="width: 50%"></div></div>
+          </div>
+          <div class="rival-chip" data-rival="turnip">
+            <span class="rival-label">🎖️ Turnip</span>
+            <div class="rival-bar"><div class="rival-fill" id="rival-bar-turnip" style="width: 50%"></div></div>
+          </div>
+          <div class="rival-chip" data-rival="neutralia">
+            <span class="rival-label">🧀 Neutralia</span>
+            <div class="rival-bar"><div class="rival-fill" id="rival-bar-neutralia" style="width: 50%"></div></div>
+          </div>
+        </div>
+
+        <!-- Minister Comedic Commentary Bubble -->
+        <div class="minister-bubble" id="minister-bubble">
+          <div class="minister-bubble-avatar" id="minister-bubble-avatar"></div>
+          <div class="minister-bubble-body">
+            <span class="minister-bubble-name" id="minister-bubble-name">Cabinet Advisor</span>
+            <p class="minister-bubble-text" id="minister-bubble-text">Welcome to office! Try not to press anything glowing.</p>
+          </div>
+        </div>
+
+        <!-- Swipeable Event Card Stack -->
+        <div class="card-stage">
+          <div class="card-stack-underlay" aria-hidden="true"></div>
+          <article class="event-card" id="event-card">
+            <div class="swipe-stamp swipe-stamp-left" id="stamp-left">LEFT</div>
+            <div class="swipe-stamp swipe-stamp-right" id="stamp-right">RIGHT</div>
+
+            <div class="card-header-row">
+              <span class="category-badge" id="card-category">DOMESTIC</span>
+              <span class="card-id-tag" id="card-id-tag">#dom_01</span>
+            </div>
+
+            <div class="card-portrait-row">
+              <div class="card-avatar-frame" id="card-avatar"></div>
+              <div class="card-speaker-wrap">
+                <div class="card-speaker-label">URGENT DISPATCH FROM</div>
+                <h3 class="card-speaker" id="card-speaker">Chief Pigeon Magistrate</h3>
+              </div>
+            </div>
+
+            <p class="card-text" id="card-text">Loading crisis...</p>
+
+            <div class="card-swipe-hint">← Drag card or tap a policy below →</div>
+          </article>
+        </div>
+
+        <!-- Accessible Tap Choice Controls -->
+        <div class="choice-buttons-row">
+          <button type="button" class="choice-btn choice-btn-left" id="btn-choice-left">
+            <span class="choice-dir">← SWIPE LEFT</span>
+            <span class="choice-label" id="label-choice-left">Option A</span>
+          </button>
+          <button type="button" class="choice-btn choice-btn-right" id="btn-choice-right">
+            <span class="choice-dir">SWIPE RIGHT →</span>
+            <span class="choice-label" id="label-choice-right">Option B</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 5: SATIRICAL NEWSPAPER ENDING / VICTORY
+           ================================================================= -->
+      <section class="screen screen-ending" id="screen-ending">
+        <div class="ending-scroll" id="ending-container"></div>
+      </section>
+
+      <!-- =================================================================
+           MODAL: RIVAL DIPLOMATIC RETALIATION / ALLIANCE CABLE
+           ================================================================= -->
+      <div class="modal-overlay" id="rival-modal" hidden>
+        <div class="diplomatic-cable" id="rival-modal-card">
+          <div class="cable-banner" id="rival-modal-type">DIPLOMATIC RETALIATION!</div>
+          <div class="cable-seals">
+            <div class="cable-avatar" id="rival-modal-avatar"></div>
+            <span class="cable-vs">⚡</span>
+            <div class="cable-flag" id="rival-modal-flag"></div>
+          </div>
+          <h3 class="cable-headline" id="rival-modal-headline">RIVAL STRIKES!</h3>
+          <p class="cable-message" id="rival-modal-message"></p>
+          <div class="cable-effects" id="rival-modal-effects"></div>
+          <button type="button" class="btn btn-primary" id="btn-dismiss-rival">Acknowledge Cable</button>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           MODAL: COMPENDIUM & ACHIEVEMENTS
+           ================================================================= -->
+      <div class="modal-overlay" id="compendium-modal" hidden>
+        <div class="compendium-sheet">
+          <div class="compendium-header">
+            <h3>📖 Compendium & Trophies</h3>
+            <button type="button" class="icon-btn icon-btn-sm" id="btn-close-compendium" aria-label="Close">✕</button>
+          </div>
+          <div class="compendium-body" id="compendium-body"></div>
+        </div>
+      </div>
+
+      <!-- Toast for achievements / story chain alerts -->
+      <div class="toast-banner" id="toast-banner" hidden></div>
+    </main>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
